@@ -1,0 +1,451 @@
+/* ==============================
+   共通設定（リセット・全体のベース）
+============================== */
+
+/* 全要素のデフォルトの余白をリセットし、box-sizingを統一する */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  /* 日本語はNoto Sans JP、英数字はそれが無い時の代替フォントを指定 */
+  font-family: "Noto Sans JP", "Hiragino Sans", sans-serif;
+  color: #2b2b2b;          /* 文字色：濃いグレー（黒よりやわらかい） */
+  background-color: #ffffff;
+  line-height: 1.8;        /* 行間を広めにして読みやすくする */
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* セクション共通：上下の余白とタイトルの見た目 */
+section {
+  padding: 80px 24px;
+}
+
+.section__title {
+  font-size: 28px;
+  text-align: center;
+  margin-bottom: 40px;
+  color: #1a2b4c; /* 紺色：アクセントカラー */
+}
+
+/* ボタン共通デザイン */
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 6px;
+  font-weight: 700;
+  transition: opacity 0.2s ease; /* hoverした時にふわっと変化させる */
+}
+
+.btn--primary {
+  background-color: #1a2b4c; /* 紺色 */
+  color: #ffffff;
+}
+
+.btn--primary:hover {
+  opacity: 0.8;
+}
+
+/* サブボタン：枠線のみのデザイン（メインボタンと差をつける） */
+.btn--secondary {
+  background-color: transparent;
+  color: #1a2b4c;
+  border: 1px solid #1a2b4c;
+}
+
+.btn--secondary:hover {
+  opacity: 0.6;
+}
+
+
+/* ==============================
+   1. ヘッダー
+============================== */
+
+.header {
+  position: fixed;       /* スクロールしても常に上部に固定 */
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); /* 軽い影で下のコンテンツと区切る */
+  z-index: 100;          /* 他の要素より手前に表示する */
+}
+
+.header__inner {
+  max-width: 1100px;
+  margin: 0 auto;        /* 中央寄せ */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+}
+
+.header__logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a2b4c;
+}
+
+.header__nav {
+  display: flex;
+  gap: 24px; /* ナビ項目が5つに増えたため、PCでも収まるよう少し詰める */
+}
+
+.header__nav a {
+  font-weight: 500;
+}
+
+/* ハンバーガーメニューのボタン（PC表示では非表示） */
+.header__menu-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.header__menu-btn span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: #1a2b4c;
+}
+
+/* ヘッダーの高さ分、ヒーローが隠れないように本文上部にスペースを作る */
+body {
+  padding-top: 72px;
+}
+
+
+/* ==============================
+   2. ヒーロー
+============================== */
+
+.hero {
+  min-height: 70vh; /* 画面の高さの70%を確保し、堂々とした見た目にする */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-color: #f5f6f8; /* 薄いグレー */
+  padding: 0 24px;
+}
+
+.hero__title {
+  font-size: 36px;
+  color: #1a2b4c;
+  margin-bottom: 16px;
+}
+
+.hero__catch {
+  font-size: 18px;
+  color: #555555;
+  margin-bottom: 32px;
+}
+
+/* ヒーローの2つのボタンを横並びにする */
+.hero__buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+
+/* ==============================
+   3. About
+============================== */
+
+.about {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.about__text {
+  font-size: 16px;
+  color: #444444;
+  text-align: left;
+}
+
+
+/* ==============================
+   4. Service（できること）
+============================== */
+
+.service {
+  background-color: #f5f6f8;
+}
+
+.service__list {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* PCでは4列表示 */
+  gap: 24px;
+}
+
+.service-card {
+  background-color: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  padding: 24px 16px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+}
+
+.service-card__title {
+  font-size: 17px;
+  color: #1a2b4c;
+  margin-bottom: 8px;
+}
+
+.service-card__desc {
+  font-size: 14px;
+  color: #555555;
+}
+
+
+/* ==============================
+   5. Works
+============================== */
+
+.works__list {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* PCでは3列表示 */
+  gap: 32px;
+}
+
+.work-card {
+  background-color: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+}
+
+/* 画像がまだ無い前提：背景色でプレースホルダーを作り、崩れないようにする */
+.work-card__image {
+  width: 100%;
+  height: 180px;
+  background-color: #e9ebee; /* 画像が入っていない間のグレー表示 */
+}
+
+/* 後で画像を使う場合は、CSSではなくHTML側で
+   <div class="work-card__image" style="background-image:url('images/work1.jpg')"></div>
+   のように指定すれば、このスタイルがそのまま活かせます */
+
+.work-card__title,
+.work-card__desc,
+.work-card__tech {
+  padding: 0 16px;
+}
+
+.work-card__title {
+  font-size: 18px;
+  margin-top: 16px;
+  color: #1a2b4c;
+}
+
+.work-card__desc {
+  font-size: 14px;
+  color: #555555;
+  margin-top: 8px;
+}
+
+.work-card__tech {
+  font-size: 13px;
+  color: #888888;
+  margin: 8px 0 16px;
+}
+
+
+/* ==============================
+   6. Strengths
+============================== */
+
+.strengths {
+  background-color: #f5f6f8;
+}
+
+.strengths__list {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* PCでは3列表示 */
+  gap: 32px;
+  text-align: center;
+}
+
+.strength-card__title {
+  font-size: 18px;
+  color: #1a2b4c;
+  margin-bottom: 8px;
+}
+
+.strength-card__desc {
+  font-size: 14px;
+  color: #555555;
+}
+
+
+/* ==============================
+   7. Contact
+============================== */
+
+.contact {
+  text-align: center;
+}
+
+.contact__text {
+  margin-bottom: 24px;
+  color: #444444;
+}
+
+/* お問い合わせ先のボタンを並べる（今後リンクが増えても折り返して対応できる） */
+.contact__links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+
+/* ==============================
+   8. フッター
+============================== */
+
+.footer {
+  text-align: center;
+  padding: 24px;
+  background-color: #1a2b4c;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+
+/* ==============================
+   スクロールふわっと表示（script.jsと連動）
+============================== */
+
+/* JSが付ける「まだ非表示」の状態：少し下にずれていて透明 */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* JSが画面内に入った時に付ける「表示する」状態 */
+.fade-in--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ==============================================================
+   レスポンシブ対応：タブレット（768px以下）
+   ここから下は、画面が狭くなった時だけ上書きされるスタイル
+============================================================== */
+@media (max-width: 768px) {
+
+  .service__list {
+    grid-template-columns: repeat(2, 1fr); /* タブレットでは2列表示 */
+  }
+
+  .works__list {
+    grid-template-columns: repeat(2, 1fr); /* タブレットでは2列表示 */
+  }
+
+  .strengths__list {
+    grid-template-columns: 1fr; /* 強みは縦並びにする */
+    gap: 24px;
+  }
+
+  .hero__title {
+    font-size: 30px;
+  }
+
+  /* ナビ項目が5つあり、タブレット幅でも横並びだと収まらないため
+     768px以下でハンバーガーメニューに切り替える */
+  .header__menu-btn {
+    display: flex;
+  }
+
+  .header__nav {
+    /* 最初は画面外に隠しておき、JSでクラスが付くと表示される */
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: #ffffff;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    max-height: 0;       /* メニューを閉じた状態（高さ0で見えなくする） */
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  .header__nav a {
+    padding: 16px 0;
+    width: 100%;
+    text-align: center;
+  }
+
+  /* JS側でこのクラスを付けるとメニューが開く */
+  .header__nav--open {
+    max-height: 320px;
+  }
+}
+
+
+/* ==============================================================
+   レスポンシブ対応：スマホ（480px以下）
+============================================================== */
+@media (max-width: 480px) {
+
+  section {
+    padding: 56px 16px; /* スマホでは余白を少し詰める */
+  }
+
+  .hero__title {
+    font-size: 20px;
+    line-height: 1.5;
+  }
+
+  .hero__catch {
+    font-size: 15px;
+  }
+
+  .service__list {
+    grid-template-columns: 1fr; /* スマホでは1列表示 */
+  }
+
+  .works__list {
+    grid-template-columns: 1fr; /* スマホでは1列表示 */
+  }
+
+  /* ハンバーガーメニュー自体の見た目（表示/非表示の切り替えは768px側で設定済み） */
+}

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <!-- スマホでも正しい幅で表示するための設定（レスポンシブ対応の基本） -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Takuo Nishimoto | Web制作・業務効率化サポート</title>
+
+  <!-- Google Fonts: 日本語のゴシック体フォントを読み込む -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- このページ専用のCSSファイルを読み込む -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================== -->
+  <!-- 1. ヘッダー（ページ上部に固定表示） -->
+  <!-- ============================== -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="#top" class="header__logo">Takuo Nishimoto</a>
+
+      <!-- スマホ用ハンバーガーメニューボタン（後でJSで開閉します） -->
+      <button class="header__menu-btn" id="menuBtn" aria-label="メニューを開く">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="header__nav" id="headerNav">
+        <a href="#service">Service</a>
+        <a href="#works">Works</a>
+        <a href="#strengths">Strengths</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================== -->
+  <!-- 2. ヒーロー（最初に目に入るメイン部分） -->
+  <!-- ============================== -->
+  <section class="hero" id="top">
+    <h1 class="hero__title">ITが苦手な方にも分かりやすく、Web制作・業務効率化をサポートします</h1>
+    <p class="hero__catch">プログラミング講師・学習塾教室長の経験を活かし、丁寧なヒアリングと分かりやすい説明を大切にしています。</p>
+    <div class="hero__buttons">
+      <a href="#service" class="btn btn--primary">できることを見る</a>
+      <a href="#contact" class="btn btn--secondary">相談する</a>
+    </div>
+  </section>
+
+  <!-- ============================== -->
+  <!-- 3. Service（できること 4カード） -->
+  <!-- ============================== -->
+  <section class="service" id="service">
+    <h2 class="section__title">Service</h2>
+    <div class="service__list">
+
+      <div class="service-card">
+        <h3 class="service-card__title">Web制作</h3>
+        <p class="service-card__desc">LP制作、シンプルなサイト制作に対応します。</p>
+      </div>
+
+      <div class="service-card">
+        <h3 class="service-card__title">Web修正</h3>
+        <p class="service-card__desc">HTML/CSS修正、スマホ表示の調整に対応します。</p>
+      </div>
+
+      <div class="service-card">
+        <h3 class="service-card__title">業務効率化</h3>
+        <p class="service-card__desc">GAS・Pythonによる簡単な自動化に対応します。</p>
+      </div>
+
+      <div class="service-card">
+        <h3 class="service-card__title">データ整理</h3>
+        <p class="service-card__desc">CSV整理、簡単なダッシュボード作成に対応します。</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================== -->
+  <!-- 4. Works（制作サンプル 3件） -->
+  <!-- ============================== -->
+  <section class="works" id="works">
+    <h2 class="section__title">制作サンプル / Sample Works</h2>
+    <div class="works__list">
+
+      <!-- サンプル 1 -->
+      <article class="work-card">
+        <div class="work-card__image"></div>
+        <h3 class="work-card__title">LP制作サンプル</h3>
+        <p class="work-card__desc">学習の一環として、1ページ完結のランディングページをレスポンシブ対応で制作したサンプルです。</p>
+        <p class="work-card__tech">HTML / CSS / JavaScript</p>
+      </article>
+
+      <!-- サンプル 2 -->
+      <article class="work-card">
+        <div class="work-card__image"></div>
+        <h3 class="work-card__title">HTML/CSS修正サンプル</h3>
+        <p class="work-card__desc">既存ページを想定し、レイアウト崩れの修正やスマホ表示の調整を行った練習用サンプルです。</p>
+        <p class="work-card__tech">HTML / CSS</p>
+      </article>
+
+      <!-- サンプル 3 -->
+      <article class="work-card">
+        <div class="work-card__image"></div>
+        <h3 class="work-card__title">業務効率化ツール作成サンプル</h3>
+        <p class="work-card__desc">手作業での集計・整理作業を想定し、自動化の仕組みを学習目的で作成したサンプルです。</p>
+        <p class="work-card__tech">GAS / Python / Streamlit</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============================== -->
+  <!-- 5. Strengths（強み 3つ） -->
+  <!-- ============================== -->
+  <section class="strengths" id="strengths">
+    <h2 class="section__title">Strengths</h2>
+    <div class="strengths__list">
+      <div class="strength-card">
+        <h3 class="strength-card__title">分かりやすい説明力</h3>
+        <p class="strength-card__desc">プログラミング講師として、初めて学ぶ方にも分かりやすく丁寧に説明してきました。</p>
+      </div>
+      <div class="strength-card">
+        <h3 class="strength-card__title">ヒアリング力</h3>
+        <p class="strength-card__desc">要望をしっかりお聞きした上で、最適な形をご提案します。</p>
+      </div>
+      <div class="strength-card">
+        <h3 class="strength-card__title">誠実な対応</h3>
+        <p class="strength-card__desc">連絡や修正対応は丁寧に、誠実に対応します。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== -->
+  <!-- 6. About（自己紹介・短め） -->
+  <!-- ============================== -->
+  <section class="about" id="about">
+    <h2 class="section__title">About</h2>
+    <p class="about__text">
+      プログラミング講師として、初めて学ぶ方にも分かりやすく説明してきました。学習塾の教室長として約7年間、ヒアリング・提案・保護者対応を担当した経験もあります。<br><br>
+      個人事業主としてeBay販売を約5年間行い、顧客対応にも携わってきました。これらの経験を活かし、丁寧な対応を心がけています。
+    </p>
+  </section>
+
+  <!-- ============================== -->
+  <!-- 7. Contact（お問い合わせ・汎用） -->
+  <!-- ============================== -->
+  <section class="contact" id="contact">
+    <h2 class="section__title">Contact</h2>
+    <p class="contact__text">お仕事のご依頼・ご相談はこちらからお願いします。</p>
+
+    <!-- 各プラットフォームへのリンク一覧（今後追加・差し替えしやすいよう1件ずつ並べています） -->
+    <div class="contact__links">
+
+      <!--
+        ▼差し替え必須▼
+        href="#" を実際のクラウドワークスのプロフィールURLに変更してください
+        （例: https://crowdworks.jp/public/employees/xxxxxxx）
+      -->
+      <a href="#" class="btn btn--primary" target="_blank" rel="noopener">クラウドワークス</a>
+
+      <!--
+        ▼差し替え必須▼
+        href="#" を実際のランサーズのプロフィールURLに変更してください
+        （例: https://www.lancers.jp/profile/xxxxxxx）
+      -->
+      <a href="#" class="btn btn--primary" target="_blank" rel="noopener">ランサーズ</a>
+
+      <!--
+        ▼差し替え必須▼
+        href="#" を実際のココナラのプロフィールURLに変更してください
+        （例: https://coconala.com/users/xxxxxxx）
+      -->
+      <a href="#" class="btn btn--primary" target="_blank" rel="noopener">ココナラ</a>
+
+      <!--
+        ▼差し替え必須▼
+        href="#" を実際のGitHubのプロフィールURLに変更してください
+        （例: https://github.com/xxxxxxx）
+      -->
+      <a href="#" class="btn btn--primary" target="_blank" rel="noopener">GitHub</a>
+
+      <!--
+        ▼差し替え必須▼
+        href="#" を実際のメールアドレスに変更してください
+        （例: href="mailto:your-mail@example.com"）
+      -->
+      <a href="#" class="btn btn--primary">メール</a>
+
+    </div>
+  </section>
+
+  <!-- ============================== -->
+  <!-- 8. フッター -->
+  <!-- ============================== -->
+  <footer class="footer">
+    <p>&copy; 2026 Takuo Nishimoto</p>
+  </footer>
+
+  <!-- このページ専用のJavaScriptファイルを読み込む（bodyの最後に置くのが基本） -->
+  <script src="script.js"></script>
+</body>
+</html>
